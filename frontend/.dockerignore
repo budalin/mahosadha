@@ -1,0 +1,4 @@
+node_modules
+.next
+public/asr/runtime
+*.log

@@ -1,0 +1,54 @@
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        name: KB_SESSION
+        http-only: true
+        secure: ${COOKIE_SECURE:false}
+        same-site: lax
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/knowledge}
+    username: ${DB_USER:knowledge}
+    password: ${DB_PASSWORD:change-me}
+  session:
+    store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    timeout: 12h
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:missing}
+            client-secret: ${GOOGLE_CLIENT_SECRET:missing}
+            scope: openid,profile,email
+            redirect-uri: ${PUBLIC_ORIGIN:http://localhost:3000}/login/oauth2/code/google
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  public-origin: ${PUBLIC_ORIGIN:http://localhost:3000}
+  admin-emails: ${ADMIN_EMAILS:}
+  local-admin:
+    enabled: ${LOCAL_ADMIN_ENABLED:false}
+    username: ${LOCAL_ADMIN_USERNAME:admin}
+    password: ${LOCAL_ADMIN_PASSWORD:}
+    email: ${LOCAL_ADMIN_EMAIL:local-admin@localhost}
+    name: ${LOCAL_ADMIN_NAME:Local Admin}
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    region: ${S3_REGION:us-east-1}
+    bucket: ${S3_BUCKET:knowledge-images}
+    access-key: ${S3_ACCESS_KEY:local-access}
+    secret-key: ${S3_SECRET_KEY:local-secret}

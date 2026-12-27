@@ -1,0 +1,6 @@
+Myanmar ASR by freococo (2026), Apache License 2.0 (LICENSE.txt)
+https://huggingface.co/freococo/myanmar_asr/tree/e40d48e354f6ee1b8e15e4fc513cfba7d624e80a
+Modified for Mahosadha: converted the inference encoder and CTC head to ONNX
+with waveform preprocessing, frame argmax and an ID-ordered token list.
+
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT (ONNX-LICENSE.txt).

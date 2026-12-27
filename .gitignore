@@ -1,0 +1,16 @@
+.asr-build/
+frontend/public/asr/runtime/
+node_modules/
+.next/
+target/
+*.log
+.DS_Store
+playwright-report/
+test-results/
+.archify/
+.claude/
+.codebuddy/
+.taste-skill/
+launch-video/
+out/
+

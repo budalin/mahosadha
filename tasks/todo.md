@@ -1,0 +1,3 @@
+- [x] Compare reference and exported recognition on a Myanmar recording.
+- [x] Integrate the local worker and controls for all five fields.
+- [x] Check offline browser behavior, lint, tests and build.
